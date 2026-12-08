@@ -43,3 +43,6 @@ next-env.d.ts
 
 # JetBrains IDE
 /.idea
+
+# course material and internal notes (copyrighted, with student names)
+docs/
