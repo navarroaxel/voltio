@@ -1,7 +1,7 @@
 {
   "name": "voltio",
   "version": "0.1.0",
-  "description": "Plataforma de TPs de Electrotécnica I (UTN FRBA) — simuladores interactivos de circuitos",
+  "description": "Simuladores y apuntes de Electrotecnia II (UTN FRBA)",
   "private": true,
   "engines": {
     "node": ">=24.15"
@@ -12,26 +12,32 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "typecheck": "next typegen && tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
+    "katex": "^0.19.1",
     "next": "16.4.6",
     "react": "19.2.9",
     "react-dom": "19.2.9"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
+    "@types/katex": "^0.16.8",
     "@types/node": "^26",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@vitejs/plugin-react": "^6.1.0",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "prettier": "^3.10.1",
     "prettier-plugin-tailwindcss": "^0.8.0",
     "tailwindcss": "^4",
     "typescript": "^6",
+    "vite": "^8.4.1",
     "vitest": "^5.1.1"
   }
 }
