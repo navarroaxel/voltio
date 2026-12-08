@@ -14,4 +14,8 @@ export const texNum = (x: number, d = 2) => fmt(x, d).replace(",", "{,}");
 
 /** Like `fmt`, but drops trailing zeros ("10", "1,592"): avoids "10,000" reading as ten thousand. */
 export const fmtTrim = (x: number, d = 3) =>
-  Number.isFinite(x) ? fmt(Number(x.toFixed(d)), d).replace(/,?0+$/, "") : "—";
+  Number.isFinite(x)
+    ? fmt(Number(x.toFixed(d)), d)
+        .replace(/(,\d*?)0+$/, "$1")
+        .replace(/,$/, "")
+    : "—";
