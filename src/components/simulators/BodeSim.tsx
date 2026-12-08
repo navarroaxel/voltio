@@ -21,7 +21,7 @@ import {
   resonance,
   type Factor,
 } from "@/lib/bode";
-import { fmt } from "@/lib/format";
+import { fmt, fmtTrim } from "@/lib/format";
 import { Rich } from "@/components/Tex";
 import { Card, NumField, Pill, Stat } from "@/components/ui";
 import { BodePlot, CurveLegend, logGrid } from "@/components/diagrams/BodePlot";
@@ -114,13 +114,13 @@ const kindName = (f: Factor) => {
 function describe(f: Factor): string {
   switch (f.kind) {
     case "gain":
-      return `K_B = ${fmt(f.k, 4)}`;
+      return `KB = ${fmt(f.k, 4)}`;
     case "origin":
       return `s^${f.n}`;
     case "real":
-      return `${f.type === "zero" ? "cero" : "polo"} en ${f.minimumPhase ? "−" : "+"}${fmt(f.w, 3)}`;
+      return `${f.type === "zero" ? "cero" : "polo"} en ${f.minimumPhase ? "−" : "+"}${fmtTrim(f.w)}`;
     case "complex":
-      return `ωn = ${fmt(f.wn, 3)}, δ = ${fmt(f.delta, 4)}`;
+      return `ωn = ${fmtTrim(f.wn)}, δ = ${fmt(f.delta, 4)}`;
   }
 }
 
@@ -347,8 +347,8 @@ export function BodeSim() {
             <tbody className="font-mono tabular-nums">
               {segs.map((s, i) => (
                 <tr key={i}>
-                  <td>{s.from === 0 ? "0" : fmt(s.from, 3)}</td>
-                  <td>{Number.isFinite(s.to) ? fmt(s.to, 3) : "∞"}</td>
+                  <td>{s.from === 0 ? "0" : fmtTrim(s.from)}</td>
+                  <td>{Number.isFinite(s.to) ? fmtTrim(s.to) : "∞"}</td>
                   <td>{fmt(s.slope, 0)} dB/déc</td>
                 </tr>
               ))}
@@ -375,8 +375,8 @@ export function BodeSim() {
               <tbody className="font-mono tabular-nums">
                 {view.cs.map((k, i) => (
                   <tr key={i}>
-                    <td>{fmt(k.w, 3)}</td>
-                    <td>{fmt(k.w / (2 * Math.PI), 3)}</td>
+                    <td>{fmtTrim(k.w)}</td>
+                    <td>{fmtTrim(k.w / (2 * Math.PI))}</td>
                     <td className="font-sans">
                       {k.type === "zero" ? "cero" : "polo"}{" "}
                       {k.kind === "complex" ? "complejo" : "real"}

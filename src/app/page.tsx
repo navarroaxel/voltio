@@ -26,8 +26,8 @@ const SECTIONS = [
 
 export default function Home() {
   return (
-    <main className="mx-auto max-w-5xl px-4 py-12">
-      <h1 className="text-3xl font-semibold tracking-tight">Voltio</h1>
+    <main className="mx-auto max-w-6xl px-4 py-12">
+      <h1 className="text-3xl font-bold tracking-tight">Voltio</h1>
       <p className="mt-3 max-w-2xl text-muted">
         Simuladores, apuntes y laboratorios de Electrotecnia II (UTN FRBA,
         Ingeniería en Energía Eléctrica): régimen transitorio, Laplace, Bode,
@@ -39,9 +39,11 @@ export default function Home() {
           <li key={s.href}>
             <Link
               href={s.href}
-              className="block h-full rounded-xl border border-border bg-card p-4 hover:border-accent"
+              className="block h-full rounded-xl border border-border bg-card p-5 transition-colors hover:border-blue-400 hover:shadow-sm dark:hover:border-blue-600"
             >
-              <h2 className="font-semibold">{s.title} →</h2>
+              <span className="text-xs font-semibold tracking-wide text-blue-600 uppercase">
+                {s.title}
+              </span>
               <p className="mt-1 text-sm text-muted">{s.desc}</p>
             </Link>
           </li>

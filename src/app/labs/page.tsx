@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Labs" };
 
 export default function Page() {
   return (
-    <main className="mx-auto max-w-5xl px-4 py-8">
+    <main className="mx-auto max-w-6xl px-4 py-8">
       <h1 className="text-2xl font-semibold tracking-tight">Labs</h1>
       <p className="mt-2 max-w-2xl text-muted">
         Los trabajos prácticos de laboratorio de Electrotecnia II: qué se mide,

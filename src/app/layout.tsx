@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Analytics } from "@vercel/analytics/next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { UIProvider } from "@/store/ui-store";
+import { Header } from "@/components/chrome/Header";
+import { Footer } from "@/components/chrome/Footer";
 import "./globals.css";
+
+// Runs before paint so the saved (or OS) theme is applied without a flash.
+const themeInitScript = `(function(){try{var s=localStorage.getItem("theme");var d=window.matchMedia("(prefers-color-scheme: dark)").matches;if(s==="dark"||(!s&&d))document.documentElement.classList.add("dark")}catch(e){}})()`;
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -31,32 +36,18 @@ export default function RootLayout({
   return (
     <html
       lang="es"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">
-        <header className="border-b border-border">
-          <nav className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-5 gap-y-1 px-4 py-3 text-sm">
-            <Link href="/" className="font-semibold">
-              Voltio
-            </Link>
-            <Link href="/notes" className="text-muted hover:text-foreground">
-              Apuntes
-            </Link>
-            <Link
-              href="/simulators"
-              className="text-muted hover:text-foreground"
-            >
-              Simuladores
-            </Link>
-            <Link href="/labs" className="text-muted hover:text-foreground">
-              Labs
-            </Link>
-            <Link href="/exams" className="text-muted hover:text-foreground">
-              Exámenes
-            </Link>
-          </nav>
-        </header>
-        <div className="flex-1">{children}</div>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="flex min-h-full flex-col bg-white text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100">
+        <UIProvider>
+          <Header />
+          <div className="flex-1">{children}</div>
+          <Footer />
+        </UIProvider>
         <Analytics />
       </body>
     </html>
